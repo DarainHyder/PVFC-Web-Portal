@@ -1,0 +1,91 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Coding\\IAD\\Lab06\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{CB845B2C-DEE3-DEA9-B15F-24336D650AE3}|D:\\Coding\\IAD\\Lab06|d:\\coding\\iad\\lab06\\userregsistration.aspx.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}",
+      "RelativeMoniker": "D:0:0:{CB845B2C-DEE3-DEA9-B15F-24336D650AE3}|D:\\Coding\\IAD\\Lab06|solutionrelative:userregsistration.aspx.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CB845B2C-DEE3-DEA9-B15F-24336D650AE3}|D:\\Coding\\IAD\\Lab06|d:\\coding\\iad\\lab06\\catalog.aspx.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}",
+      "RelativeMoniker": "D:0:0:{CB845B2C-DEE3-DEA9-B15F-24336D650AE3}|D:\\Coding\\IAD\\Lab06|solutionrelative:catalog.aspx.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CB845B2C-DEE3-DEA9-B15F-24336D650AE3}|D:\\Coding\\IAD\\Lab06|d:\\coding\\iad\\lab06\\login.aspx.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}",
+      "RelativeMoniker": "D:0:0:{CB845B2C-DEE3-DEA9-B15F-24336D650AE3}|D:\\Coding\\IAD\\Lab06|solutionrelative:login.aspx.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CB845B2C-DEE3-DEA9-B15F-24336D650AE3}|D:\\Coding\\IAD\\Lab06|D:\\Coding\\IAD\\Lab06\\products.aspx.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}",
+      "RelativeMoniker": "D:0:0:{CB845B2C-DEE3-DEA9-B15F-24336D650AE3}|D:\\Coding\\IAD\\Lab06|solutionrelative:products.aspx.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "UserRegsistration.aspx.vb",
+              "DocumentMoniker": "D:\\Coding\\IAD\\Lab06\\UserRegsistration.aspx.vb",
+              "RelativeDocumentMoniker": "UserRegsistration.aspx.vb",
+              "ToolTip": "D:\\Coding\\IAD\\Lab06\\UserRegsistration.aspx.vb",
+              "RelativeToolTip": "UserRegsistration.aspx.vb",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003361|",
+              "WhenOpened": "2026-03-10T02:33:48.117Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Catalog.aspx.vb",
+              "DocumentMoniker": "D:\\Coding\\IAD\\Lab06\\Catalog.aspx.vb",
+              "RelativeDocumentMoniker": "Catalog.aspx.vb",
+              "ToolTip": "D:\\Coding\\IAD\\Lab06\\Catalog.aspx.vb",
+              "RelativeToolTip": "Catalog.aspx.vb",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAABcAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003361|",
+              "WhenOpened": "2026-03-10T02:16:00.394Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Products.aspx.vb",
+              "DocumentMoniker": "D:\\Coding\\IAD\\Lab06\\Products.aspx.vb",
+              "RelativeDocumentMoniker": "Products.aspx.vb",
+              "ToolTip": "D:\\Coding\\IAD\\Lab06\\Products.aspx.vb",
+              "RelativeToolTip": "Products.aspx.vb",
+              "ViewState": "AgIAACMAAAAAAAAAAAAIwDIAAAA7AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003361|",
+              "WhenOpened": "2026-03-09T16:09:39.485Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Login.aspx.vb",
+              "DocumentMoniker": "D:\\Coding\\IAD\\Lab06\\Login.aspx.vb",
+              "RelativeDocumentMoniker": "Login.aspx.vb",
+              "ToolTip": "D:\\Coding\\IAD\\Lab06\\Login.aspx.vb",
+              "RelativeToolTip": "Login.aspx.vb",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAYwCAAAAA4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003361|",
+              "WhenOpened": "2026-03-09T10:54:57.387Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

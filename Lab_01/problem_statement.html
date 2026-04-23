@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Problem Statement – Lab 04</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --gold: #c9a84c;
+            --gold-lt: #e8c97e;
+            --dark: #0d0f14;
+            --surface: #161a23;
+            --surface2: #1e2433;
+            --text: #e8eaf0;
+            --muted: #8a93a8;
+            --radius: 16px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        /* ── TOP BAR ── */
+        .topbar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 20px 40px;
+            border-bottom: 1px solid rgba(255, 255, 255, .06);
+            background: var(--dark);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+        }
+
+        .topbar a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: .82rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: color .2s;
+        }
+
+        .topbar a:hover {
+            color: var(--gold);
+        }
+
+        .topbar-sep {
+            color: rgba(255, 255, 255, .2);
+            font-size: .9rem;
+        }
+
+        .topbar span {
+            color: var(--text);
+            font-size: .82rem;
+            font-weight: 600;
+        }
+
+        /* ── HEADER ── */
+        header {
+            text-align: center;
+            margin-top: 60px;
+            margin-bottom: 64px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(201, 168, 76, .1);
+            border: 1px solid rgba(201, 168, 76, .3);
+            color: var(--gold);
+            font-size: .7rem;
+            font-weight: 700;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+            padding: 5px 14px;
+            border-radius: 100px;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            letter-spacing: -.02em;
+            background: linear-gradient(135deg, #fff 50%, var(--gold-lt));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .meta {
+            color: var(--muted);
+            font-size: .9rem;
+        }
+
+        /* ── PROBLEMS ── */
+        .problem-card {
+            background: var(--surface);
+            border: 1px solid rgba(255, 255, 255, .07);
+            border-radius: var(--radius);
+            padding: 40px;
+            margin-bottom: 32px;
+            transition: border-color .3s;
+        }
+
+        .problem-card:hover {
+            border-color: rgba(201, 168, 76, .3);
+        }
+
+        .problem-number {
+            font-size: .7rem;
+            font-weight: 800;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: .2em;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .problem-card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .problem-content {
+            color: var(--text);
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .problem-content p {
+            margin-bottom: 16px;
+        }
+
+        .problem-content ul,
+        .problem-content ol {
+            margin-left: 20px;
+            margin-bottom: 16px;
+        }
+
+        .problem-content li {
+            margin-bottom: 8px;
+        }
+
+        .note {
+            font-size: .85rem;
+            color: var(--muted);
+            font-style: italic;
+            border-left: 2px solid var(--gold);
+            padding-left: 12px;
+            margin-top: 20px;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            text-align: center;
+            padding-top: 40px;
+            color: var(--muted);
+            font-size: .85rem;
+        }
+
+        footer a {
+            color: var(--gold);
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="topbar">
+        <a href="dashboard.html">
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+            </svg>
+            Dashboard
+        </a>
+        <span class="topbar-sep">/</span>
+        <span>Problem Statement</span>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="badge">Lab Assignment 04</div>
+            <h1>The Problem Statement</h1>
+            <p class="meta">Internet Application Development &middot; 6th Semester</p>
+        </header>
+
+        <!-- Problem 1 -->
+        <div class="problem-card">
+            <span class="problem-number">Problem 01</span>
+            <h3>ASP.NET Page Events</h3>
+            <div class="problem-content">
+                <p>Develop a page to demonstrate various events which are raised and handled during ASP.NET Page
+                    processing once the page object has been created. (Develop in Visual Studio and host it on your
+                    site).</p>
+                <p>Draw the page processing sequence and write a description about it. (For solution you may refer to
+                    class discussions, presentations and live demonstrations.)</p>
+            </div>
+        </div>
+
+        <!-- Problem 2 -->
+        <div class="problem-card">
+            <span class="problem-number">Problem 02</span>
+            <h3>Debugging & Breakpoints</h3>
+            <div class="problem-content">
+                <p>With reference to Problem 1, you are required to experiment with debugging using breakpoints. Learn
+                    how line-by-line code execution can be realized. Write its benefits below?</p>
+            </div>
+        </div>
+
+        <!-- Problem 3 -->
+        <div class="problem-card">
+            <span class="problem-number">Problem 03</span>
+            <h3>PVFC Web Implementation</h3>
+            <div class="problem-content">
+                <p>Refer to Lab 1 in which paper prototyping and HTML interfaces were developed for Pine Valley
+                    Furniture Company. The next task is to convert plain HTML into web forms in order to realize a web
+                    application. The application should incorporate the following functionalities:</p>
+                <ul>
+                    <li>New Customer Registration</li>
+                    <li>Searching of Products</li>
+                    <li>Products Selection and Order Placement</li>
+                    <li>Product Catalog Update</li>
+                    <li>Payment Provision</li>
+                </ul>
+                <div class="note">Develop in Visual Studio and host it on your site.</div>
+            </div>
+        </div>
+
+        <!-- Problem 4 -->
+        <div class="problem-card">
+            <span class="problem-number">Problem 04</span>
+            <h3>Search Mechanism Handler</h3>
+            <div class="problem-content">
+                <p>Implement the search mechanism (functionality) for searching products (furniture products) through
+                    the search page as listed in Problem 3. When the page visitor enters a search string in an input
+                    control (e.g. text box) and clicks a search button, all relevant products must be displayed to the
+                    page visitor.</p>
+                <p>Write the button click handler. Make it available online.</p>
+            </div>
+        </div>
+
+        <!-- Problem 5 -->
+        <div class="problem-card">
+            <span class="problem-number">Problem 05</span>
+            <h3>Testing & Verification</h3>
+            <div class="problem-content">
+                <p>Develop and execute test cases for Problem 4. Write details of test cases below?</p>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2025 Pine Valley Furniture Company &nbsp;|&nbsp; <a
+                    href="PVFC_WebApp/PVFC_WebApp/Default.aspx">Launch Live App</a></p>
+        </footer>
+    </div>
+
+</body>
+
+</html>

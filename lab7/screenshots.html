@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Screenshots - Lab 07</title>
+    <link href="../assets/theme.css" rel="stylesheet" type="text/css" />
+    <style>
+        .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 30px; margin-top: 30px; }
+        .gallery-item { text-align: center; }
+        .gallery-item img { width: 100%; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border: 1px solid #eee; transition: transform 0.3s ease; }
+        .gallery-item img:hover { transform: scale(1.02); }
+        .gallery-item h3 { margin-top: 15px; color: var(--primary); font-size: 1.1rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-brand">
+            <img src="../assets/logo.png" alt="Logo" />
+            <h1>Pine Valley Furniture</h1>
+        </div>
+        <nav><a href="index.html">Dashboard</a></nav>
+    </header>
+    <div class="container">
+        <h2 style="text-align:center; margin: 40px 0;">Lab 07 - Physical User Interface Design</h2>
+        
+        <div class="gallery">
+            <div class="gallery-item">
+                <img src="Assets/login.png" alt="Login Page" />
+                <h3>1. Secure Member Login</h3>
+            </div>
+            <div class="gallery-item">
+                <img src="Assets/signup.png" alt="Signup Page" />
+                <h3>2. Modern User Signup</h3>
+            </div>
+            <div class="gallery-item">
+                <img src="Assets/registration.png" alt="Registration Screen" />
+                <h3>3. Customer Registration (Admin)</h3>
+            </div>
+            <div class="gallery-item">
+                <img src="Assets/update.png" alt="Update Screen" />
+                <h3>4. Information Management</h3>
+            </div>
+            <div class="gallery-item">
+                <img src="Assets/search.png" alt="Search Page" />
+                <h3>5. Search Products & Inventory</h3>
+            </div>
+            <div class="gallery-item">
+                <img src="Assets/order.png" alt="Order Placement" />
+                <h3>6. Order Placement</h3>
+            </div>
+            <div class="gallery-item">
+                <img src="Assets/catalog.png" alt="Product Catalog" />
+                <h3>7. Manage Product Catalog</h3>
+            </div>
+            <div class="gallery-item">
+                <img src="Assets/segmentation.png" alt="Customer Segmentation" />
+                <h3>8. Customer Segmentation Dashboard</h3>
+            </div>
+        </div>
+        
+        <div style="text-align:center; margin-top: 60px;">
+            <a href="index.html" class="btn secondary-btn" style="text-decoration:none; padding: 12px 30px;">Back to Dashboard</a>
+        </div>
+    </div>
+    <footer style="text-align:center; margin: 50px 0 30px 0; color:#666; font-size:0.8rem;">
+        &copy; 2026 Internet Application Development | Pine Valley Furniture
+    </footer>
+</body>
+</html>

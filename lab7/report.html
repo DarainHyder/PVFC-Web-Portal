@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Implementation Report - Lab 07</title>
+    <link href="../assets/theme.css" rel="stylesheet" type="text/css" />
+    <style>
+        .report-section { margin-bottom: 40px; }
+        .report-section h3 { color: var(--primary); border-bottom: 2px solid #eee; padding-bottom: 8px; margin-bottom: 20px; }
+        .tech-list { display: flex; gap: 10px; flex-wrap: wrap; margin: 15px 0; }
+        .tech-badge { background: #f1f5f3; color: var(--primary); padding: 5px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; border: 1px solid var(--border-color); }
+        code { background: #f1f5f3; padding: 2px 6px; border-radius: 4px; color: #e91e63; font-size: 0.9em; font-family: 'Courier New', Courier, monospace; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-brand">
+            <img src="../assets/logo.png" alt="Logo" />
+            <h1>Pine Valley Furniture</h1>
+        </div>
+        <nav><a href="index.html">Back to Dashboard</a></nav>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <h2 style="text-align:left; margin-bottom:10px;">Lab 07 Implementation Report</h2>
+            <p style="color: #666; font-size: 0.9rem; margin-bottom: 30px;">Comprehensive documentation of PVFC advanced data insights and segmentation.</p>
+
+            <div class="report-section">
+                <h3>1. Project Objective</h3>
+                <p>
+                    The objective of Lab 07 was to extend the Pine Valley Furniture Company (PVFC) web environment with advanced data analysis capabilities. 
+                    This lab focuses on **Customer Segmentation**, enabling the business to identify high-value "Premium" customers, "Frequent" buyers, and "Bulk" purchasers. 
+                    The system implements complex SQL aggregations, real-time data binding, and a modern dashboard interface matching the Forest Nature design system.
+                </p>
+            </div>
+
+            <div class="report-section">
+                <h3>2. Core Modules Implemented</h3>
+                <table class="gv-styled">
+                    <thead>
+                        <tr>
+                            <th>Module</th>
+                            <th>Functionality</th>
+                            <th>SQL Implementation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>Segmentation Dashboard</code></td>
+                            <td>Visual breakdown of customer value groups</td>
+                            <td><code>SUM()</code>, <code>COUNT()</code>, <code>AVG()</code> with <code>GROUP BY</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>Catalog Management</code></td>
+                            <td>Admin tools to manage product availability</td>
+                            <td><code>INSERT</code> and <code>UPDATE</code> for <code>PRODUCT_t</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>Customer Search</code></td>
+                            <td>Multi-criteria lookup and cart management</td>
+                            <td>Parameterized <code>SELECT</code> with <code>LIKE</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>Role Based Access</code></td>
+                            <td>Secure login with Admin/User privileges</td>
+                            <td><code>SELECT</code> from <code>Users</code> table</td>
+                        </tr>
+                        <tr>
+                            <td><code>Order Processing</code></td>
+                            <td>Transaction management and line items</td>
+                            <td>Parent-Child <code>INSERT</code> with Transaction integrity</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="report-section">
+                <h3>3. Customer Segmentation Logic</h3>
+                <p>The segmentation engine categorizes customers based on three primary metrics:</p>
+                <ul style="margin: 15px 0; padding-left: 20px;">
+                    <li style="margin-bottom: 10px;"><strong>Premium Segment:</strong> Total lifetime spend greater than a dynamic threshold (Default: $1000).</li>
+                    <li style="margin-bottom: 10px;"><strong>Frequent Segment:</strong> Order count exceeding a specified frequency (Default: 5 orders).</li>
+                    <li style="margin-bottom: 10px;"><strong>Bulk Buyer Segment:</strong> Average quantity per order line exceeding a threshold (Default: 5 units).</li>
+                </ul>
+                <p>Real-time updates are achieved by re-running aggregate queries whenever a new customer registers or a new order is placed.</p>
+            </div>
+
+            <div class="report-section">
+                <h3>4. Technologies Used</h3>
+                <div class="tech-list">
+                    <span class="tech-badge">ASP.NET Web Forms</span>
+                    <span class="tech-badge">VB.NET Code-Behind</span>
+                    <span class="tech-badge">MSSQL Server (Somee.com)</span>
+                    <span class="tech-badge">ADO.NET SqlClient</span>
+                    <span class="tech-badge">Session State Management</span>
+                    <span class="tech-badge">CSS3 Custom Properties</span>
+                </div>
+            </div>
+
+            <div class="report-section">
+                <h3>5. Database Schema Details</h3>
+                <table class="gv-styled">
+                    <thead>
+                        <tr>
+                            <th>Table Name</th>
+                            <th>Role</th>
+                            <th>Primary Key</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>CUSTOMER_t</code></td>
+                            <td>Demographic data</td>
+                            <td>Customer_Id</td>
+                        </tr>
+                        <tr>
+                            <td><code>PRODUCT_t</code></td>
+                            <td>Inventory data</td>
+                            <td>Product_Id</td>
+                        </tr>
+                        <tr>
+                            <td><code>ORDER_t</code></td>
+                            <td>Transaction headers</td>
+                            <td>Order_Id</td>
+                        </tr>
+                        <tr>
+                            <td><code>Order_line_t</code></td>
+                            <td>Itemized units</td>
+                            <td>Order_Id, Product_Id</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div style="margin-top: 50px; padding-top: 20px; border-top: 1px solid #eee; text-align: center; font-size: 0.85rem; color: #888;">
+                &copy; 2026 Internet Application Development | Pine Valley Furniture Company | Lab 07 Report
+            </div>
+        </div>
+    </div>
+</body>
+</html>

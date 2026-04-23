@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Lab 03 - Code Implementation</title>
+</head>
+
+<body>
+    <h1>Lab 03 - Source Code Reference</h1>
+    <p>Half-Blood Restaurant - ASP.NET Web Forms (Inline VB.NET + DBHelper class)</p>
+    <a href="dashboard.html">Back to Dashboard</a>
+    <hr>
+
+    <h2>Table of Contents</h2>
+    <ul>
+        <li><a href="#dbhelper">DBHelper.vb (App_Code)</a></li>
+        <li><a href="#registration">registration.aspx</a></li>
+        <li><a href="#search">search.aspx</a></li>
+        <li><a href="#order">order.aspx</a></li>
+        <li><a href="#reservation">reservation.aspx</a></li>
+        <li><a href="#feedback">feedback.aspx</a></li>
+        <li><a href="#login">login.aspx</a></li>
+    </ul>
+    <hr>
+
+    <h2 id="dbhelper">DBHelper.vb - Shared Database Utility (App_Code)</h2>
+    <pre>
+Imports System.Data.SqlClient
+Imports System.Configuration
+
+Public Class DBHelper
+
+    Public Shared Function GetConnection() As SqlConnection
+        Return New SqlConnection(ConfigurationManager.ConnectionStrings("ConnectionString").ConnectionString)
+    End Function
+
+    Public Shared Sub ExecuteNonQuery(query As String, params() As SqlParameter)
+        Using conn As SqlConnection = GetConnection()
+            Dim cmd As New SqlCommand(query, conn)
+            If params IsNot Nothing Then cmd.Parameters.AddRange(params)
+            conn.Open()
+            cmd.ExecuteNonQuery()
+        End Using
+    End Sub
+
+    Public Shared Function ExecuteReader(query As String, Optional params() As SqlParameter = Nothing) As DataTable
+        Dim dt As New DataTable()
+        Using conn As SqlConnection = GetConnection()
+            Dim cmd As New SqlCommand(query, conn)
+            If params IsNot Nothing Then cmd.Parameters.AddRange(params)
+            conn.Open()
+            Dim da As New SqlDataAdapter(cmd)
+            da.Fill(dt)
+        End Using
+        Return dt
+    End Function
+End Class
+    </pre>
+    <hr>
+
+    <h2 id="registration">registration.aspx - New Customer Registration</h2>
+    <pre>
+Protected Sub btnRegister_Click(sender As Object, e As EventArgs)
+    Try
+        Dim regParams As SqlParameter() = {
+            New SqlParameter("@Name", txtName.Text),
+            New SqlParameter("@Type", ddlType.SelectedValue),
+            New SqlParameter("@Street", txtStreet.Text),
+            New SqlParameter("@City", txtCity.Text),
+            New SqlParameter("@PostalCode", txtPostalCode.Text)
+        }
+        Dim query As String = "INSERT INTO Customer (CustomerName, CustomerType, Street, City, PostalCode) VALUES (@Name, @Type, @Street, @City, @PostalCode)"
+        DBHelper.ExecuteNonQuery(query, regParams)
+        lblStatus.Text = "Customer registered successfully!"
+        lblStatus.CssClass = "status-msg success"
+        txtName.Text = ""
+        txtStreet.Text = ""
+        txtCity.Text = ""
+        txtPostalCode.Text = ""
+    Catch ex As Exception
+        lblStatus.Text = "Error: " &amp; ex.Message
+        lblStatus.CssClass = "status-msg error"
+    End Try
+End Sub
+    </pre>
+    <hr>
+
+    <h2 id="search">search.aspx - Search Menu Items</h2>
+    <pre>
+Protected Sub btnSearch_Click(sender As Object, e As EventArgs)
+    Dim query As String = "SELECT * FROM MenuItem WHERE ItemName LIKE @Search"
+    Dim searchParams As SqlParameter() = {
+        New SqlParameter("@Search", "%" &amp; txtSearch.Text &amp; "%")
+    }
+    Dim dt As DataTable = DBHelper.ExecuteReader(query, searchParams)
+    gvResults.DataSource = dt
+    gvResults.DataBind()
+    lblCount.Text = "Found: " &amp; dt.Rows.Count &amp; " items"
+End Sub
+    </pre>
+    <hr>
+
+    <h2 id="order">order.aspx - Food Order Placement</h2>
+    <pre>
+Protected Sub btnPlaceOrder_Click(sender As Object, e As EventArgs)
+    Try
+        Dim orderParams As SqlParameter() = {
+            New SqlParameter("@CustomerId", txtCustomerId.Text),
+            New SqlParameter("@MenuItemId", ddlMenuItems.SelectedValue),
+            New SqlParameter("@Quantity", txtQuantity.Text),
+            New SqlParameter("@OrderDate", DateTime.Now)
+        }
+        Dim query As String = "INSERT INTO Orders (CustomerId, MenuItemId, Quantity, OrderDate) VALUES (@CustomerId, @MenuItemId, @Quantity, @OrderDate)"
+        DBHelper.ExecuteNonQuery(query, orderParams)
+        lblStatus.Text = "Order placed successfully!"
+    Catch ex As Exception
+        lblStatus.Text = "Error: " &amp; ex.Message
+    End Try
+End Sub
+    </pre>
+    <hr>
+
+    <h2 id="reservation">reservation.aspx - Table Reservation</h2>
+    <pre>
+Protected Sub btnReserve_Click(sender As Object, e As EventArgs)
+    Try
+        Dim resParams As SqlParameter() = {
+            New SqlParameter("@CustomerId", txtCustomerId.Text),
+            New SqlParameter("@Date", txtReservationDate.Text),
+            New SqlParameter("@Guests", txtGuests.Text),
+            New SqlParameter("@TableNumber", ddlTable.SelectedValue)
+        }
+        Dim query As String = "INSERT INTO Reservations (CustomerId, ReservationDate, NumberOfGuests, TableNumber) VALUES (@CustomerId, @Date, @Guests, @TableNumber)"
+        DBHelper.ExecuteNonQuery(query, resParams)
+        lblStatus.Text = "Reservation confirmed!"
+    Catch ex As Exception
+        lblStatus.Text = "Error: " &amp; ex.Message
+    End Try
+End Sub
+    </pre>
+    <hr>
+
+    <h2 id="feedback">feedback.aspx - Customer Feedback</h2>
+    <pre>
+Protected Sub btnSubmit_Click(sender As Object, e As EventArgs)
+    Try
+        Dim fbParams As SqlParameter() = {
+            New SqlParameter("@CustomerId", txtCustomerId.Text),
+            New SqlParameter("@Message", txtFeedback.Text),
+            New SqlParameter("@Rating", rblRating.SelectedValue),
+            New SqlParameter("@Date", DateTime.Now)
+        }
+        Dim query As String = "INSERT INTO Feedback (CustomerId, Message, Rating, SubmittedAt) VALUES (@CustomerId, @Message, @Rating, @Date)"
+        DBHelper.ExecuteNonQuery(query, fbParams)
+        lblStatus.Text = "Thank you for your feedback!"
+    Catch ex As Exception
+        lblStatus.Text = "Error: " &amp; ex.Message
+    End Try
+End Sub
+    </pre>
+    <hr>
+
+    <h2 id="login">login.aspx - Admin Login</h2>
+    <pre>
+Protected Sub btnLogin_Click(sender As Object, e As EventArgs)
+    Dim query As String = "SELECT * FROM AdminUsers WHERE Username=@User AND Password=@Pass"
+    Dim loginParams As SqlParameter() = {
+        New SqlParameter("@User", txtUsername.Text),
+        New SqlParameter("@Pass", txtPassword.Text)
+    }
+    Dim dt As DataTable = DBHelper.ExecuteReader(query, loginParams)
+    If dt.Rows.Count > 0 Then
+        Session("AdminUser") = txtUsername.Text
+        Response.Redirect("index.aspx")
+    Else
+        lblMessage.Text = "Invalid credentials."
+        lblMessage.Visible = True
+    End If
+End Sub
+    </pre>
+    <hr>
+
+    <a href="dashboard.html">Back to Dashboard</a>
+    <br>
+    <a href="../index.html">Back to All Labs</a>
+    <hr>
+    <footer>
+        &copy; 2026 Internet Application Development Labs | Lab 03
+    </footer>
+</body>
+
+</html>
