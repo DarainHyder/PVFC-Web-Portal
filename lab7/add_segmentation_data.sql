@@ -1,8 +1,6 @@
 -- ============================================================
 -- LAB 07 – Add EXTRA Segmentation Data (SAFE INSERT SCRIPT)
--- This script DOES NOT wipe your database. It safely adds 
--- an extensive list of test customers, products, and orders 
--- starting at high ID ranges (1000+) to test the dashboard.
+-- to test the dashboard.
 -- ============================================================
 USE PVFC;
 GO

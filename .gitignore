@@ -1,0 +1,11 @@
+# Ignore visual studio files
+.vs/
+*.user
+packages/
+
+# Ignore zipped deployment
+*.zip
+
+# Ignore other repos (Labs 3 and 8)
+Lab_03/
+Lab08/
